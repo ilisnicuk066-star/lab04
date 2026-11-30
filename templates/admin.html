@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адмін-панель</title>
+</head>
+<body>
+    <h1>Адмін-панель</h1>
+    <h2>Відгуки користувачів</h2>
+
+    {% for item in feedbacks %}
+        <p>Ім'я: {{ item.name }}</p>
+        <p>Email: {{ item.email }}</p>
+        <p>Відгук: {{ item.message }}</p>
+
+        <form action="/admin/delete/{{ item.id }}" method="POST">
+            <button type="submit">Видалити</button>
+        </form>
+        <hr><form action="/admin/edit/{{ item.id }}" method="POST">
+    <input name="message" value="{{ item.message }}" required>
+    <button type="submit">Редагувати</button>
+</form>
+    {% endfor %}
+
+    <a href="/">На головну</a>
+</body>
+</html>

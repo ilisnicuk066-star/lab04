@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Замовлення</title>
+</head>
+<body>
+    <h1>Замовлення покупців</h1>
+
+    {% for order in orders %}
+        <p>Товар: {{ order.name }}</p>
+        <p>Кількість: {{ order.quantity }}</p>
+        <p>Статус: {{ order.status }}</p>
+        <hr><form action="/admin/orders/status/{{ order.id }}" method="POST">
+    <select name="status">
+        <option value="New">New</option>
+        <option value="Processing">Processing</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <button type="submit">Змінити статус</button>
+</form>
+    {% endfor %}
+
+    <a href="/admin">Назад</a>
+</body>
+</html>
