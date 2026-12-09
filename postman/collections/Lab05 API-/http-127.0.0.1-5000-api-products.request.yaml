@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/products
+description: "Generated from cURL: curl http://127.0.0.1:5000/api/products"
+url: "{{baseUrl}}/api/products"
+method: GET
+order: 1000
